@@ -9,6 +9,13 @@ function getProfileData(username) {
     return raw.json();
   });
 }
+function showError(message) {
+  card.innerHTML = `
+    <div class="text-center py-10">
+      <h2 class="text-3xl font-bold text-red-500">${message}</h2>
+    </div>
+  `;
+}
 
 // function getRepos(username) {
 //   return fetch(`https://api.github.com/users/${username}/repos?sort=updated`)
@@ -21,9 +28,9 @@ function getProfileData(username) {
 // }
 
 function getRepos(username) {
-  return fetch(`https://api.github.com/users/${username}/repos`).then((raw) =>
-    raw.json(),
-  );
+  return fetch(
+    `https://api.github.com/users/${username}/repos?sort=updated`,
+  ).then((raw) => raw.json());
 }
 
 function decorateProfileData(details) {
@@ -128,15 +135,21 @@ function decorateReposData(details) {
 
 inputform.addEventListener("submit", function (event) {
   event.preventDefault();
-  let username = inputfield.value.trim(); //removes starting and ending blank spaces
+
+  let username = inputfield.value.trim();
+
   if (username.length > 0) {
-    getProfileData(username).then((data) => {
-      decorateProfileData(data);
-    });
-    getRepos(username).then((data) => {
-      decorateReposData(data);
-    });
-  } else {
-    alert();
+    getProfileData(username)
+      .then((data) => {
+        decorateProfileData(data);
+
+        return getRepos(username);
+      })
+      .then((data) => {
+        decorateReposData(data);
+      })
+      .catch((err) => {
+        showError(err.message);
+      });
   }
 });
