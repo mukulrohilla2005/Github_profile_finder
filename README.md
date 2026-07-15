@@ -55,7 +55,3 @@ A responsive web application that allows users to search for any GitHub profile 
 * Show repository statistics (stars, forks, watchers)
 * Dark/Light mode toggle
 * Pagination for users with many repositories
-
-## Author
-
-**Mukul Rohilla**
